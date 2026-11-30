@@ -57,9 +57,10 @@ export function LanguageRow({
 				<Controller
 					name={`languages.${index}.level`}
 					control={control}
-					render={({ field, fieldState }) => (
+					render={({ field: { ref, ...field }, fieldState }) => (
 						<TextField
 							{...field}
+							inputRef={ref}
 							select
 							fullWidth
 							label="Level"
