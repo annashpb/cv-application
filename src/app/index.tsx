@@ -1,3 +1,5 @@
+import { ExperienceSection } from '@/components/experience-section';
+import { GeneralSection } from '@/components/general-section';
 import { NotificationSnackbar } from '@/shared/molecules/notification-snackbar';
 
 import {
@@ -20,7 +22,10 @@ export function App() {
 				<Description>{APP_DESCRIPTION}</Description>
 			</Header>
 			<Main>
-				<FormColumn>Form sections will appear here</FormColumn>
+				<FormColumn>
+					<GeneralSection />
+					<ExperienceSection />
+				</FormColumn>
 				<PreviewPane aria-label="Preview">Preview will appear here</PreviewPane>
 			</Main>
 			<Footer>Download and import options will appear here</Footer>

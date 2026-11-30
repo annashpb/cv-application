@@ -24,7 +24,10 @@ export const HeaderRow = styled('div')(({ theme }) => ({
 
 export const DatesRow = styled('div')(({ theme }) => ({
 	display: 'grid',
-	gridTemplateColumns: '1fr 1fr',
+	gridTemplateColumns: '1fr',
 	gap: theme.spacing(2),
 	alignItems: 'start',
+	[theme.breakpoints.up('sm')]: {
+		gridTemplateColumns: '1fr 1fr',
+	},
 }));

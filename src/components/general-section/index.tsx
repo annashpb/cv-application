@@ -21,9 +21,10 @@ export function GeneralSection() {
 	});
 
 	const onSubmit = handleSubmit((values) => {
-		setGeneral(fromGeneralFormValues(values));
+		const saved = fromGeneralFormValues(values);
+		setGeneral(saved);
 		notify('General saved');
-		reset(values);
+		reset(toGeneralFormValues(saved));
 	});
 
 	return (

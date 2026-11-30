@@ -111,4 +111,21 @@ describe('ExperienceSection', () => {
 		renderWithProviders(<ExperienceSection />);
 		expect(screen.getByRole('button', { name: 'Remove position 1' })).toBeDisabled();
 	});
+
+	it('re-checks end dates when a start date changes after a failed save', async () => {
+		seed([makeCompany()]);
+		const user = userEvent.setup();
+		renderWithProviders(<ExperienceSection />);
+		await user.click(screen.getByRole('button', { name: 'Save' }));
+		expect(await screen.findByText('End date is required')).toBeInTheDocument();
+
+		// Moving position 1's start past position 2's makes position 1 the newest.
+		const position1 = screen.getByRole('group', { name: 'Position 1' });
+		const [startYear] = within(position1).getAllByRole('spinbutton', { name: 'Year' });
+		await user.click(startYear!);
+		await user.keyboard('2026');
+		await waitFor(() => {
+			expect(screen.queryByText('End date is required')).not.toBeInTheDocument();
+		});
+	});
 });

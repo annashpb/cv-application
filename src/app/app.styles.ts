@@ -54,8 +54,9 @@ export const PreviewPane = styled('aside')(({ theme }) => ({
 }));
 
 export const FormColumn = styled('div')(({ theme }) => ({
-	...theme.typography.body2,
-	color: theme.palette.text.secondary,
+	display: 'flex',
+	flexDirection: 'column',
+	gap: theme.spacing(3),
 	minWidth: 0,
 	[theme.breakpoints.up('lg')]: {
 		gridColumn: 2,

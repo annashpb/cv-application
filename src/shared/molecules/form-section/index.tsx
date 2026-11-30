@@ -31,7 +31,7 @@ export function FormSection({
 
 	return (
 		<section aria-labelledby={titleId}>
-			<Typography id={titleId} variant="h2" component="h2">
+			<Typography id={titleId} variant="h5" component="h2">
 				{title}
 			</Typography>
 			{description ? (

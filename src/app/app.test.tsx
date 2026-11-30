@@ -15,4 +15,10 @@ describe('App', () => {
 		expect(screen.getByRole('complementary', { name: 'Preview' })).toBeInTheDocument();
 		expect(screen.getByRole('contentinfo')).toBeInTheDocument();
 	});
+
+	it('renders the General and Experience sections', () => {
+		renderWithProviders(<App />);
+		expect(screen.getByRole('region', { name: 'General' })).toBeInTheDocument();
+		expect(screen.getByRole('region', { name: 'Experience' })).toBeInTheDocument();
+	});
 });
