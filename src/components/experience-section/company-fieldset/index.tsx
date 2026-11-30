@@ -5,7 +5,6 @@ import IconButton from '@mui/material/IconButton';
 import { type Control, useFieldArray, useWatch } from 'react-hook-form';
 
 import { FormTextField } from '@/shared/atoms/form-text-field';
-import type { Id } from '@/types';
 
 import { createEmptyPosition, type ExperienceFormValues } from '../helpers';
 import { Fieldset, HeaderRow, Legend, PositionList } from './company-fieldset.styles';
@@ -15,7 +14,7 @@ interface CompanyFieldsetProps {
 	index: number;
 	control: Control<ExperienceFormValues>;
 	onRemove: () => void;
-	newestPositionId: Id | null;
+	newestPositionId: string | null;
 }
 
 export function CompanyFieldset({
@@ -23,7 +22,7 @@ export function CompanyFieldset({
 	control,
 	onRemove,
 	newestPositionId,
-}: CompanyFieldsetProps) {
+}: Readonly<CompanyFieldsetProps>) {
 	const number = index + 1;
 	const { fields, append, remove } = useFieldArray({
 		control,

@@ -47,6 +47,8 @@ public/fonts/      self-hosted TTFs for react-pdf (Source Serif 4, Roboto, Inter
 - Child used by one parent → nested dir; reused → `shared/atoms` or `shared/molecules`.
 - Tests next to code: `general-section.test.tsx`, `helpers.test.ts`.
 - Code style: tabs for indentation (Prettier `useTabs`), no nested ternaries (`no-nested-ternary`; use early returns or a lookup map).
+- Component props are typed `Readonly<…>` (`}: Readonly<FooProps>)`, Sonar S6759; lint-enforced via `no-restricted-syntax`).
+- No bare aliases of primitives (`type Id = string` adds no safety); use `string` with a comment, or a real union.
 
 ## Patterns
 

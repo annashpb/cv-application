@@ -27,6 +27,20 @@ export default defineConfig([
 			'simple-import-sort/imports': 'error',
 			'simple-import-sort/exports': 'error',
 			'no-nested-ternary': 'error',
+			// React props are read-only (Sonar S6759): type a component's props as Readonly<…>.
+			'no-restricted-syntax': [
+				'error',
+				{
+					selector:
+						'FunctionDeclaration[id.name=/^[A-Z]/] > ObjectPattern.params > TSTypeAnnotation > :not(TSTypeReference[typeName.name="Readonly"])',
+					message: 'Wrap component props in Readonly<…>.',
+				},
+				{
+					selector:
+						'VariableDeclarator[id.name=/^[A-Z]/] > ArrowFunctionExpression > ObjectPattern.params > TSTypeAnnotation > :not(TSTypeReference[typeName.name="Readonly"])',
+					message: 'Wrap component props in Readonly<…>.',
+				},
+			],
 			'check-file/filename-naming-convention': [
 				'error',
 				{ 'src/**/*.{ts,tsx}': 'KEBAB_CASE' },

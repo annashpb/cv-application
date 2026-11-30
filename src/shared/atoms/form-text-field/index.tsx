@@ -23,7 +23,7 @@ export function FormTextField<T extends FieldValues>({
 	multiline,
 	minRows,
 	helperText,
-}: FormTextFieldProps<T>) {
+}: Readonly<FormTextFieldProps<T>>) {
 	return (
 		<Controller
 			name={name}

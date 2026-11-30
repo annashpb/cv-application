@@ -1,11 +1,9 @@
 import { create } from 'zustand';
 
-import type { Id } from '@/types';
-
 export type NotificationSeverity = 'success' | 'error';
 
 export interface Notification {
-	id: Id;
+	id: string;
 	message: string;
 	severity: NotificationSeverity;
 }

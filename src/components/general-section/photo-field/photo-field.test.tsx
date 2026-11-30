@@ -32,7 +32,7 @@ vi.mock('react-easy-crop', async () => {
 
 type Values = { photo: string };
 
-function Harness({ photo = '' }: { photo?: string }) {
+function Harness({ photo = '' }: Readonly<{ photo?: string }>) {
 	const { control } = useForm<Values>({ defaultValues: { photo } });
 	return <PhotoField<Values> name="photo" control={control} />;
 }

@@ -15,7 +15,7 @@ interface DutiesFieldProps {
 	control: Control<ExperienceFormValues>;
 }
 
-export function DutiesField({ name, control }: DutiesFieldProps) {
+export function DutiesField({ name, control }: Readonly<DutiesFieldProps>) {
 	const { fields, append, remove } = useFieldArray({ control, name });
 
 	return (

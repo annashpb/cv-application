@@ -8,7 +8,7 @@ import type { ReactNode } from 'react';
 
 import { theme } from '@/theme/theme';
 
-export function AppProviders({ children }: { children: ReactNode }) {
+export function AppProviders({ children }: Readonly<{ children: ReactNode }>) {
 	return (
 		<ThemeProvider theme={theme}>
 			<CssBaseline />

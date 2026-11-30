@@ -28,7 +28,7 @@ type ToolbarButtonProps = {
 	children: ReactNode;
 };
 
-function ToolbarButton({ label, pressed, onClick, children }: ToolbarButtonProps) {
+function ToolbarButton({ label, pressed, onClick, children }: Readonly<ToolbarButtonProps>) {
 	return (
 		<ToggleButton
 			size="small"
@@ -49,7 +49,7 @@ export function RichTextField<T extends FieldValues>({
 	control,
 	label,
 	helperText,
-}: RichTextFieldProps<T>) {
+}: Readonly<RichTextFieldProps<T>>) {
 	const id = useId();
 	const labelId = `${id}-label`;
 	const helperId = `${id}-helper`;

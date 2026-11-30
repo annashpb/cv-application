@@ -27,7 +27,7 @@ export function PositionFieldset({
 	onRemove,
 	isNewest,
 	canRemove,
-}: PositionFieldsetProps) {
+}: Readonly<PositionFieldsetProps>) {
 	const number = index + 1;
 	const prefix = `companies.${companyIndex}.positions.${index}` as const;
 	const end = useWatch({ control, name: `${prefix}.end` });

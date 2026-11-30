@@ -21,7 +21,7 @@ export function MonthYearField<T extends FieldValues>({
 	required,
 	helperText,
 	minDate,
-}: MonthYearFieldProps<T>) {
+}: Readonly<MonthYearFieldProps<T>>) {
 	return (
 		<Controller
 			name={name}

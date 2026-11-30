@@ -12,7 +12,7 @@ type PhotoFieldProps<T extends FieldValues> = {
 	control: Control<T>;
 };
 
-export function PhotoField<T extends FieldValues>({ name, control }: PhotoFieldProps<T>) {
+export function PhotoField<T extends FieldValues>({ name, control }: Readonly<PhotoFieldProps<T>>) {
 	const { field } = useController({ name, control });
 	const inputRef = useRef<HTMLInputElement>(null);
 	const [error, setError] = useState<string | null>(null);

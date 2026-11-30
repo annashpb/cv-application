@@ -20,7 +20,7 @@ type CropDialogProps = {
 	onConfirm: (dataUrl: string) => void;
 };
 
-export function CropDialog({ open, imageSrc, onCancel, onConfirm }: CropDialogProps) {
+export function CropDialog({ open, imageSrc, onCancel, onConfirm }: Readonly<CropDialogProps>) {
 	const [crop, setCrop] = useState({ x: 0, y: 0 });
 	const [zoom, setZoom] = useState(1);
 	const [area, setArea] = useState<Area | null>(null);

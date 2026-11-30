@@ -1,5 +1,3 @@
-import type { Id } from '@/types';
-
-export function createId(): Id {
+export function createId(): string {
 	return crypto.randomUUID();
 }

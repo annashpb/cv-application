@@ -9,7 +9,9 @@ import { RichTextField } from './index';
 
 type Values = { about: string };
 
-function Harness({ initial = '<p>Hello <strong>world</strong></p>' }: { initial?: string }) {
+function Harness({
+	initial = '<p>Hello <strong>world</strong></p>',
+}: Readonly<{ initial?: string }>) {
 	const { control } = useForm<Values>({ defaultValues: { about: initial } });
 	const current = useWatch({ control, name: 'about' });
 	return (

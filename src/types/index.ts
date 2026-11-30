@@ -1,6 +1,4 @@
-export type Id = string; // crypto.randomUUID()
 export type YearMonth = `${number}-${string}`; // "2025-12"
-export type RichText = string; // sanitised HTML from Tiptap (whitelisted tags)
 
 export interface General {
 	name: string;
@@ -10,24 +8,24 @@ export interface General {
 	location?: string; // from reference CV
 	linkedinUrl?: string; // optional, validated if present
 	photo?: string; // cropped square JPEG data URL
-	about: RichText;
-	extra: RichText; // renders as a quote block
+	about: string; // sanitised HTML from Tiptap (whitelisted tags)
+	extra: string; // sanitised HTML; renders as a quote block
 }
 
 export interface Skill {
-	id: Id;
+	id: string;
 	label: string;
 	highlighted: boolean;
 }
 export interface SkillGroup {
-	id: Id;
+	id: string;
 	name: string;
 	skills: Skill[];
 }
 
 export type LanguageLevel = 'Native' | 'C2' | 'C1' | 'B2' | 'B1' | 'A2' | 'A1';
 export interface Language {
-	id: Id;
+	id: string;
 	language: string;
 	level: LanguageLevel;
 	note?: string;
@@ -37,34 +35,34 @@ export interface Indicators {
 	technicalMode: 'plain' | 'grouped';
 	technicalSkills: Skill[]; // used when plain
 	technicalGroups: SkillGroup[]; // used when grouped
-	softSkills: { id: Id; label: string }[];
+	softSkills: { id: string; label: string }[];
 	languages: Language[];
 }
 
 export interface Position {
-	id: Id;
+	id: string; // crypto.randomUUID()
 	title: string;
 	subtitle?: string; // project · stack line
 	start: YearMonth;
 	end?: YearMonth; // empty = "present"
-	duties: { id: Id; text: string }[];
+	duties: { id: string; text: string }[];
 }
 export interface Company {
-	id: Id;
+	id: string;
 	name: string;
 	location?: string;
 	positions: Position[];
 }
 
 export interface PreviousJob {
-	id: Id;
+	id: string;
 	company: string;
 	title: string;
 	start: YearMonth;
 	end: YearMonth;
 }
 export interface Education {
-	id: Id;
+	id: string;
 	school: string;
 	speciality: string;
 	start: YearMonth;

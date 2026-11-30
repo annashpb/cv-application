@@ -25,7 +25,7 @@ export function FormSection({
 	isSubmitting,
 	onSubmit,
 	children,
-}: FormSectionProps) {
+}: Readonly<FormSectionProps>) {
 	useUnsavedChangesWarning(isDirty);
 	const titleId = `${id}-title`;
 

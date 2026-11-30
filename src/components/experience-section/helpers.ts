@@ -1,18 +1,18 @@
-import type { Company, Id, YearMonth } from '@/types';
+import type { Company, YearMonth } from '@/types';
 import { compareYearMonth } from '@/utils/compare-year-month';
 import { createId } from '@/utils/create-id';
 
 export interface PositionFormValues {
-	id: Id;
+	id: string;
 	title: string;
 	subtitle: string;
 	start: YearMonth | '';
 	end: YearMonth | '';
-	duties: { id: Id; text: string }[];
+	duties: { id: string; text: string }[];
 }
 
 export interface CompanyFormValues {
-	id: Id;
+	id: string;
 	name: string;
 	location: string;
 	positions: PositionFormValues[];
@@ -83,8 +83,8 @@ export function fromExperienceFormValues(values: ExperienceFormValues): Company[
 	}));
 }
 
-export function findNewestPositionId(companies: CompanyFormValues[]): Id | null {
-	let newest: { id: Id; start: YearMonth } | null = null;
+export function findNewestPositionId(companies: CompanyFormValues[]): string | null {
+	let newest: { id: string; start: YearMonth } | null = null;
 	for (const company of companies) {
 		for (const position of company.positions) {
 			if (position.start === '') continue;
