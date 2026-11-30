@@ -34,4 +34,10 @@ describe('FormTextField', () => {
 		await waitFor(() => expect(screen.getByText('Full name is required')).toBeInTheDocument());
 		expect(screen.getByLabelText(/Full name/)).toHaveAttribute('aria-invalid', 'true');
 	});
+
+	it('focuses the invalid input on submit', async () => {
+		renderWithProviders(<Harness />);
+		fireEvent.click(screen.getByRole('button', { name: 'Go' }));
+		await waitFor(() => expect(screen.getByLabelText(/Full name/)).toHaveFocus());
+	});
 });

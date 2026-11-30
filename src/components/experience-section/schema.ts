@@ -1,7 +1,7 @@
 import { array, object, type ObjectSchema, type Schema, string } from 'yup';
 
 import type { YearMonth } from '@/types';
-import { compareYearMonth } from '@/utils/compare-year-month';
+import { isEndOnOrAfterStart } from '@/utils/is-end-on-or-after-start';
 
 import {
 	type ExperienceFormValues,
@@ -25,8 +25,7 @@ const positionSchema = object({
 		})
 		.test('end-not-before-start', "End date can't be before the start date", function (value) {
 			const { start } = this.parent as PositionFormValues;
-			if (!value || !start) return true;
-			return compareYearMonth(value, start) >= 0;
+			return isEndOnOrAfterStart(start, value);
 		}),
 	duties: array(object({ id: string().defined(), text: string().defined() })).defined(),
 });

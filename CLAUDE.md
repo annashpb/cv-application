@@ -2,7 +2,7 @@
 
 Single-page app: fill in CV data, pick a template and palette, see a live preview of the real PDF, download PDF/DOCX/JSON. Browser-only (localStorage), no back end.
 
-**Status:** Stage 2 done (General & Experience sections); next: Stage 3a.
+**Status:** Stage 3a done (Indicators, Previous experience & Education sections); next: Stage 3b.
 Spec: `docs/superpowers/specs/2026-11-30-cv-builder-design.md` · Plans: `docs/superpowers/plans/` (`docs/` is gitignored: local-only, never commit it)
 
 ## Commands
@@ -55,6 +55,8 @@ public/fonts/      self-hosted TTFs for react-pdf (Source Serif 4, Roboto, Inter
 - **Section form recipe:** `defaultValues` from the store on mount → RHF + yup resolver → Save validates → `setSection(...)` → success snackbar → `reset(savedValues)` to clear dirty state. Dirty sections show an "Unsaved changes" chip; `beforeunload` warns if any is dirty.
 - Form-only types and store ↔ form converters (`to…FormValues` / `from…FormValues`) live in the section's `helpers.ts`.
 - Cross-item yup rules read the root form values via `this.from` (e.g. `this.from?.at(-1)?.value`).
+- Ordered lists (skills, strengths, languages, duties) use `MoveButtons` from `shared/atoms`; dated items (positions, previous jobs, education) have none — they're sorted newest-first in the output.
+- RHF field refs go on the input (`inputRef={ref}`, never `{...field}` onto a MUI `TextField` root), so focus-on-error and focus-on-append work.
 - `src/test/setup.ts` runs a global `afterEach(cleanup)` (needed with `globals: false`) — don't add per-file cleanup.
 - **Persisted shape change:** bump `STORE_VERSION` in `src/store/migrations.ts` and add a migration step in `migrate`. Never ship a shape change without it. Missing fields are deep-merged from defaults.
 - **Storage failures:** `safeLocalStorage` never throws; it dispatches a `cv-storage-error` window event (`STORAGE_ERROR_EVENT`). UI listens to it and shows an error snackbar; data stays in memory.

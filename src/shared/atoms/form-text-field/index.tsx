@@ -28,9 +28,10 @@ export function FormTextField<T extends FieldValues>({
 		<Controller
 			name={name}
 			control={control}
-			render={({ field, fieldState }) => (
+			render={({ field: { ref, ...field }, fieldState }) => (
 				<TextField
 					{...field}
+					inputRef={ref}
 					value={field.value ?? ''}
 					label={label}
 					required={required}
