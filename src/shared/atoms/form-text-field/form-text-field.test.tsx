@@ -1,7 +1,7 @@
 import { yupResolver } from '@hookform/resolvers/yup';
-import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { useForm } from 'react-hook-form';
-import { afterEach, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { object, string } from 'yup';
 
 import { renderWithProviders } from '@/test/render-with-providers';
@@ -26,8 +26,6 @@ function Harness() {
 		</form>
 	);
 }
-
-afterEach(cleanup);
 
 describe('FormTextField', () => {
 	it('shows the resolver error and marks the input invalid', async () => {

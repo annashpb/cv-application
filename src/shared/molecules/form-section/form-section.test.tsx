@@ -1,11 +1,9 @@
-import { cleanup, screen } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
 
 import { renderWithProviders } from '@/test/render-with-providers';
 
 import { FormSection } from '.';
-
-afterEach(cleanup);
 
 describe('FormSection', () => {
 	it('is a labelled region with a Save button and a dirty chip', () => {
