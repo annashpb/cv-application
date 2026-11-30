@@ -1,13 +1,13 @@
 import type { YearMonth } from '@/types';
 
-import { formatYearMonth } from './formatYearMonth';
+import { formatYearMonth } from './format-year-month';
 
 export function formatDateRange(
-  start: YearMonth,
-  end?: YearMonth,
-  options: { yearsOnly?: boolean } = {},
+	start: YearMonth,
+	end?: YearMonth,
+	options: { yearsOnly?: boolean } = {},
 ): string {
-  const from = formatYearMonth(start, options);
-  const to = end ? formatYearMonth(end, options) : 'present';
-  return [from, to].filter(Boolean).join(' – ');
+	const from = formatYearMonth(start, options);
+	const to = end ? formatYearMonth(end, options) : 'present';
+	return [from, to].filter(Boolean).join(' – ');
 }

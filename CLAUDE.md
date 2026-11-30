@@ -3,7 +3,7 @@
 Single-page app: fill in CV data, pick a template and palette, see a live preview of the real PDF, download PDF/DOCX/JSON. Browser-only (localStorage), no back end.
 
 **Status:** Stage 1 done (core infrastructure); next: Stage 2 — General & Experience sections.
-Spec: `docs/superpowers/specs/2026-11-30-cv-builder-design.md` · Plans: `docs/superpowers/plans/`
+Spec: `docs/superpowers/specs/2026-11-30-cv-builder-design.md` · Plans: `docs/superpowers/plans/` (`docs/` is gitignored: local-only, never commit it)
 
 ## Commands
 
@@ -27,25 +27,26 @@ Spec: `docs/superpowers/specs/2026-11-30-cv-builder-design.md` · Plans: `docs/s
 ```
 src/
   main.tsx
-  app/            App.tsx, App.styles.ts, index.ts
-  components/<name>-section/   Name.tsx, Name.styles.ts, helpers.ts, schema.ts, index.ts
+  app/            index.tsx (component), app.styles.ts, app.test.tsx, helpers.ts
+  components/<name>-section/   index.tsx, <name>-section.styles.ts, helpers.ts, schema.ts, <name>-section.test.tsx
     photo-field/  child used only by its parent, nested (e.g. crop-dialog/ inside)
   components/cv-document/      react-pdf root: classic-template/ material-template/ fancy-template/
   shared/atoms/       e.g. form-text-field/, section-heading/
   shared/molecules/   e.g. form-section/, rich-text-field/, month-year-field/
   shared/pdf/         react-pdf atoms/molecules reused across templates
-  hooks/    one hook per file (useDebouncedValue.ts)
-  utils/    one util per file (formatYearMonth.ts), test beside it
-  store/    useCvStore.ts, defaults.ts, migrations.ts, storage.ts
+  hooks/    one hook per file (use-debounced-value.ts)
+  utils/    one util per file (format-year-month.ts), test beside it
+  store/    use-cv-store.ts, defaults.ts, migrations.ts, storage.ts
   theme/    theme.ts, palettes.ts (fonts.ts to come)
   types/index.ts   ALL shared types live here
 public/fonts/      self-hosted TTFs for react-pdf (Source Serif 4, Roboto, Inter; added in Stage 3)
 ```
 
-- Directories kebab-case; component files PascalCase; styles in `<Name>.styles.ts`.
-- Pure helpers and constants in `helpers.ts`; yup schema in its own `schema.ts` (not in helpers); barrel `index.ts` per component dir.
+- **Every file and directory name is kebab-case** (lint-enforced by `eslint-plugin-check-file`). A component lives in `<component-name>/index.tsx`; styles `<component-name>.styles.ts`; tests `<component-name>.test.tsx`. Identifiers inside stay conventional (`GeneralSection`, `useCvStore`).
+- Pure helpers and constants in `helpers.ts`; yup schema in its own `schema.ts` (not in helpers).
 - Child used by one parent → nested dir; reused → `shared/atoms` or `shared/molecules`.
-- Tests next to code: `GeneralSection.test.tsx`, `helpers.test.ts`.
+- Tests next to code: `general-section.test.tsx`, `helpers.test.ts`.
+- Code style: tabs for indentation (Prettier `useTabs`), no nested ternaries (`no-nested-ternary`; use early returns or a lookup map).
 
 ## Patterns
 
@@ -54,6 +55,7 @@ public/fonts/      self-hosted TTFs for react-pdf (Source Serif 4, Roboto, Inter
 - **Storage failures:** `safeLocalStorage` never throws; it dispatches a `cv-storage-error` window event (`STORAGE_ERROR_EVENT`). UI listens to it and shows an error snackbar; data stays in memory.
 - **PDF templates:** only react-pdf primitives (no MUI) and TTFs registered from `public/fonts/`.
 - **Colours:** only from theme or palette tokens. No raw hex outside `src/theme/`.
+- **JSON import:** dialog with file picker → validate (`app` marker, `version` → `migrate`, yup shape) → summary → confirm "Replace your current CV?" → `replaceAll(state)`; section forms are keyed by the store `revision` so they re-initialise.
 - Dates are `YearMonth` strings (`"2025-12"`), rendered like `Apr 2020 – present`.
 
 ## Accessibility and semantics checklist

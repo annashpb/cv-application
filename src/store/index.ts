@@ -1,4 +1,4 @@
 export { createEmptyCv, DEFAULT_APPEARANCE } from './defaults';
 export { migrate, type PersistedState, STORE_VERSION } from './migrations';
 export { safeLocalStorage, STORAGE_ERROR_EVENT, STORAGE_KEY } from './storage';
-export { type CvStore, useCvStore } from './useCvStore';
+export { type CvStore, useCvStore } from './use-cv-store';
