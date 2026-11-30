@@ -25,3 +25,6 @@ dist-ssr
 
 # Agent worktrees
 .claude/worktrees
+
+# Local-only docs (specs, plans)
+docs/
