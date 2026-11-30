@@ -1,8 +1,13 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
+import { App } from '@/app';
+import { AppProviders } from '@/app/app-providers';
+
 createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <h1>CV Builder</h1>
-  </StrictMode>,
+	<StrictMode>
+		<AppProviders>
+			<App />
+		</AppProviders>
+	</StrictMode>,
 );
