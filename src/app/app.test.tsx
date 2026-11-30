@@ -1,18 +1,13 @@
-import { ThemeProvider } from '@mui/material/styles';
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { theme } from '@/theme/theme';
+import { renderWithProviders } from '@/test/render-with-providers';
 
 import { App } from '.';
 
 describe('App', () => {
 	it('renders one h1 and the page landmarks', () => {
-		render(
-			<ThemeProvider theme={theme}>
-				<App />
-			</ThemeProvider>,
-		);
+		renderWithProviders(<App />);
 		expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
 		expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('CV Builder');
 		expect(screen.getByRole('banner')).toBeInTheDocument();

@@ -1,3 +1,5 @@
+import { NotificationSnackbar } from '@/shared/molecules/notification-snackbar';
+
 import {
 	Description,
 	Footer,
@@ -22,6 +24,7 @@ export function App() {
 				<PreviewPane aria-label="Preview">Preview will appear here</PreviewPane>
 			</Main>
 			<Footer>Download and import options will appear here</Footer>
+			<NotificationSnackbar />
 		</Page>
 	);
 }

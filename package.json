@@ -17,10 +17,19 @@
 	"dependencies": {
 		"@emotion/react": "^11.14.0",
 		"@emotion/styled": "^11.14.1",
+		"@hookform/resolvers": "^7.0.10",
 		"@mui/icons-material": "^9.6.0",
 		"@mui/material": "^9.6.0",
+		"@mui/x-date-pickers": "^9.18.0",
+		"@tiptap/pm": "^3.35.1",
+		"@tiptap/react": "^3.35.1",
+		"@tiptap/starter-kit": "^3.35.1",
+		"dayjs": "^1.11.23",
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1",
+		"react-easy-crop": "^6.2.5",
+		"react-hook-form": "^7.92.0",
+		"yup": "^1.7.1",
 		"zustand": "^5.1.0"
 	},
 	"devDependencies": {

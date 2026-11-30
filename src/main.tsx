@@ -1,16 +1,13 @@
-import CssBaseline from '@mui/material/CssBaseline';
-import { ThemeProvider } from '@mui/material/styles';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
 import { App } from '@/app';
-import { theme } from '@/theme/theme';
+import { AppProviders } from '@/app/app-providers';
 
 createRoot(document.getElementById('root')!).render(
 	<StrictMode>
-		<ThemeProvider theme={theme}>
-			<CssBaseline />
+		<AppProviders>
 			<App />
-		</ThemeProvider>
+		</AppProviders>
 	</StrictMode>,
 );
