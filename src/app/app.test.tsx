@@ -16,9 +16,13 @@ describe('App', () => {
 		expect(screen.getByRole('contentinfo')).toBeInTheDocument();
 	});
 
-	it('renders the General and Experience sections', () => {
+	it('renders the five form sections in order', () => {
 		renderWithProviders(<App />);
-		expect(screen.getByRole('region', { name: 'General' })).toBeInTheDocument();
-		expect(screen.getByRole('region', { name: 'Experience' })).toBeInTheDocument();
+		const titles = ['General', 'Indicators', 'Experience', 'Previous experience', 'Education'];
+		for (const name of titles) {
+			expect(screen.getByRole('region', { name })).toBeInTheDocument();
+		}
+		const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
+		expect(headings).toEqual(titles);
 	});
 });

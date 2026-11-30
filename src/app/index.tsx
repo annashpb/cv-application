@@ -1,5 +1,8 @@
+import { EducationSection } from '@/components/education-section';
 import { ExperienceSection } from '@/components/experience-section';
 import { GeneralSection } from '@/components/general-section';
+import { IndicatorsSection } from '@/components/indicators-section';
+import { PreviousExperienceSection } from '@/components/previous-experience-section';
 import { NotificationSnackbar } from '@/shared/molecules/notification-snackbar';
 
 import {
@@ -24,7 +27,10 @@ export function App() {
 			<Main>
 				<FormColumn>
 					<GeneralSection />
+					<IndicatorsSection />
 					<ExperienceSection />
+					<PreviousExperienceSection />
+					<EducationSection />
 				</FormColumn>
 				<PreviewPane aria-label="Preview">Preview will appear here</PreviewPane>
 			</Main>
