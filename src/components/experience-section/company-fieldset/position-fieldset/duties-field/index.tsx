@@ -6,6 +6,7 @@ import IconButton from '@mui/material/IconButton';
 import { type Control, useFieldArray } from 'react-hook-form';
 
 import { FormTextField } from '@/shared/atoms/form-text-field';
+import { MoveButtons } from '@/shared/atoms/move-buttons';
 import { createId } from '@/utils/create-id';
 
 import type { ExperienceFormValues } from '../../../helpers';
@@ -16,7 +17,7 @@ interface DutiesFieldProps {
 }
 
 export function DutiesField({ name, control }: Readonly<DutiesFieldProps>) {
-	const { fields, append, remove } = useFieldArray({ control, name });
+	const { fields, append, remove, move } = useFieldArray({ control, name });
 
 	return (
 		<Box>
@@ -44,6 +45,7 @@ export function DutiesField({ name, control }: Readonly<DutiesFieldProps>) {
 							multiline
 							minRows={2}
 						/>
+						<MoveButtons index={index} count={fields.length} itemLabel="duty" onMove={move} />
 						<IconButton
 							type="button"
 							aria-label={`Remove duty ${index + 1}`}

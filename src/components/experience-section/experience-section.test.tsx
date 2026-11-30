@@ -129,3 +129,30 @@ describe('ExperienceSection', () => {
 		});
 	});
 });
+
+describe('ExperienceSection duties reordering', () => {
+	it('moves a duty down and keeps its text', async () => {
+		const user = userEvent.setup();
+		seed([
+			{
+				id: 'c1',
+				name: 'Acme',
+				positions: [
+					{
+						id: 'p1',
+						title: 'Developer',
+						start: '2020-04',
+						duties: [
+							{ id: 'd1', text: 'A' },
+							{ id: 'd2', text: 'B' },
+						],
+					},
+				],
+			},
+		]);
+		renderWithProviders(<ExperienceSection />);
+		await user.click(screen.getByRole('button', { name: 'Move duty 1 down' }));
+		expect(screen.getByRole('textbox', { name: 'Duty or achievement 1' })).toHaveValue('B');
+		expect(screen.getByRole('textbox', { name: 'Duty or achievement 2' })).toHaveValue('A');
+	});
+});
