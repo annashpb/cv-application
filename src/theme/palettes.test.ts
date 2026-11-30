@@ -1,7 +1,7 @@
 import { getContrastRatio } from '@mui/material/styles';
 import { expect, it } from 'vitest';
 
-import type { PaletteKind } from '@/types';
+import type { PaletteId, PaletteKind } from '@/types';
 
 import { DEFAULT_PALETTE_ID, getPalette, PALETTES } from './palettes';
 
@@ -20,5 +20,6 @@ it.each(PALETTES)('$name: main and accent reach AA (4.5:1) on white and on tint'
 	}
 });
 
+// Stale or hand-edited localStorage can still hold an id that is no longer in the union.
 it('getPalette falls back to default for unknown id', () =>
-	expect(getPalette('nope').id).toBe(DEFAULT_PALETTE_ID));
+	expect(getPalette('nope' as PaletteId).id).toBe(DEFAULT_PALETTE_ID));

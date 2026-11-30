@@ -78,7 +78,17 @@ export interface CvData {
 }
 
 export type PaletteKind = 'monochromatic' | 'analogous' | 'complementary';
-export type PaletteId = string;
+export type PaletteId =
+	| 'indigo'
+	| 'lagoon'
+	| 'graphite'
+	| 'claret'
+	| 'ocean'
+	| 'forest'
+	| 'sunset'
+	| 'plum-gold'
+	| 'navy-coral'
+	| 'teal-rose';
 export interface Palette {
 	id: PaletteId;
 	name: string;
