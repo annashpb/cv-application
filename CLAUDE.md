@@ -2,7 +2,7 @@
 
 Single-page app: fill in CV data, pick a template and palette, see a live preview of the real PDF, download PDF/DOCX/JSON. Browser-only (localStorage), no back end.
 
-**Status:** Stage 3b done (Appearance panel); next: Stage 3c.
+**Status:** Stage 3c done (PDF templates, live preview); next: Stage 3d.
 Spec: `docs/superpowers/specs/2026-11-30-cv-builder-design.md` · Plans: `docs/superpowers/plans/` (`docs/` is gitignored: local-only, never commit it)
 
 ## Commands
@@ -62,6 +62,11 @@ public/fonts/      self-hosted TTFs for react-pdf (Source Serif 4, Roboto, Inter
 - **Persisted shape change:** bump `STORE_VERSION` in `src/store/migrations.ts` and add a migration step in `migrate`. Never ship a shape change without it. Missing fields are deep-merged from defaults.
 - **Storage failures:** `safeLocalStorage` never throws; it dispatches a `cv-storage-error` window event (`STORAGE_ERROR_EVENT`). UI listens to it and shows an error snackbar; data stays in memory.
 - **PDF templates:** only react-pdf primitives (no MUI) and TTFs registered from `public/fonts/`.
+  - Templates read a `CvView` from `buildCvView(cv, appearance)` (sorted, formatted, filtered); never the raw store.
+  - PDF style sizes are px strings (`'12px'`), never pt, rem or bare numbers (except `fontWeight`, `lineHeight`, `minPresenceAhead`).
+  - Every link goes through `isSafeHref` (`http(s):`, `mailto:`); photos must be PNG/JPEG data URLs.
+  - Long words (URLs) break via `splitLongWord` in the hyphenation callback; keep-together blocks use `wrap={false}`.
+  - The preview builds the PDF in `usePdfPreview` (500ms debounce, newest build wins) and draws page 1 with pdfjs.
 - **Colours:** only from theme or palette tokens. No raw hex outside `src/theme/`.
 - **JSON import:** dialog with file picker → validate (`app` marker, `version` → `migrate`, yup shape) → summary → confirm "Replace your current CV?" → `replaceAll(state)`; section forms are keyed by the store `revision` so they re-initialise.
 - Dates are `YearMonth` strings (`"2025-12"`), rendered like `Apr 2020 – present`.

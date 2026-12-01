@@ -109,3 +109,52 @@ export interface Appearance {
 	photoPosition: PhotoPosition;
 	yearsOnly: { previousExperience: boolean; education: boolean };
 }
+
+// Parsed rich text (from Tiptap HTML) for PDF rendering.
+export type RichNode =
+	| { type: 'text'; text: string; bold?: boolean; italic?: boolean; href?: string }
+	| { type: 'paragraph'; children: RichNode[] }
+	| { type: 'list'; ordered: boolean; items: RichNode[][] }
+	| { type: 'break' };
+
+export interface CvViewContact {
+	label: string;
+	href?: string;
+}
+export interface CvViewSkillGroup {
+	name?: string;
+	items: { label: string; highlighted: boolean }[];
+}
+export interface CvViewPosition {
+	title: string;
+	subtitle?: string;
+	dates: string;
+	current: boolean;
+	duties: string[];
+}
+export interface CvViewCompany {
+	name: string;
+	location?: string;
+	dates: string;
+	positions: CvViewPosition[];
+}
+
+// Display-ready model of the CV that the PDF templates render.
+export interface CvView {
+	appearance: Appearance;
+	palette: Palette;
+	header: {
+		name: string;
+		jobTitle: string;
+		photo?: string;
+		contacts: CvViewContact[];
+	};
+	about: RichNode[];
+	extra: RichNode[];
+	skills: CvViewSkillGroup[];
+	strengths: string[];
+	languages: { label: string }[];
+	experience: CvViewCompany[];
+	previousExperience: { company: string; title: string; dates: string }[];
+	education: { school: string; speciality: string; dates: string }[];
+}

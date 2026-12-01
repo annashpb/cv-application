@@ -21,7 +21,16 @@ const emptyRect = {
 };
 const emptyRectList = Object.assign([], { item: () => null });
 
-Range.prototype.getClientRects = () => emptyRectList as unknown as DOMRectList;
-Range.prototype.getBoundingClientRect = () => emptyRect as DOMRect;
-Element.prototype.getClientRects = () => emptyRectList as unknown as DOMRectList;
-document.elementFromPoint = () => null;
+// Tests marked `@vitest-environment node` have no DOM.
+if (typeof document !== 'undefined') {
+	Range.prototype.getClientRects = () => emptyRectList as unknown as DOMRectList;
+	Range.prototype.getBoundingClientRect = () => emptyRect as DOMRect;
+	Element.prototype.getClientRects = () => emptyRectList as unknown as DOMRectList;
+	document.elementFromPoint = () => null;
+}
+
+// `parseRichText` needs DOMParser; node-environment tests (PDF rendering) get jsdom's.
+if (typeof globalThis.DOMParser === 'undefined') {
+	const { JSDOM } = await import('jsdom');
+	globalThis.DOMParser = new JSDOM().window.DOMParser;
+}

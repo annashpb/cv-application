@@ -1,4 +1,5 @@
 import { AppearanceSection } from '@/components/appearance-section';
+import { CvPreview } from '@/components/cv-preview';
 import { EducationSection } from '@/components/education-section';
 import { ExperienceSection } from '@/components/experience-section';
 import { GeneralSection } from '@/components/general-section';
@@ -34,7 +35,9 @@ export function App() {
 					<EducationSection />
 					<AppearanceSection />
 				</FormColumn>
-				<PreviewPane aria-label="Preview">Preview will appear here</PreviewPane>
+				<PreviewPane aria-labelledby="preview-title">
+					<CvPreview />
+				</PreviewPane>
 			</Main>
 			<Footer>Download and import options will appear here</Footer>
 			<NotificationSnackbar />
