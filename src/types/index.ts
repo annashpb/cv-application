@@ -158,3 +158,30 @@ export interface CvView {
 	previousExperience: { company: string; title: string; dates: string }[];
 	education: { school: string; speciality: string; dates: string }[];
 }
+
+// Shape persisted in localStorage and in JSON backups.
+export interface PersistedState {
+	cv: CvData;
+	appearance: Appearance;
+}
+
+export interface CvBackup {
+	app: 'cv-builder';
+	version: number;
+	cv: CvData;
+	appearance: Appearance;
+}
+
+export type BackupErrorCode =
+	| 'not-json-file'
+	| 'too-large'
+	| 'invalid-json'
+	| 'not-a-backup'
+	| 'newer-version'
+	| 'unknown-version'
+	| 'invalid-data';
+
+export type BackupResult =
+	{ ok: true; state: PersistedState } | { ok: false; error: BackupErrorCode };
+
+export type DownloadFormat = 'pdf' | 'docx' | 'json';

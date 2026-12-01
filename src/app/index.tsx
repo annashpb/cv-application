@@ -2,10 +2,13 @@ import { AppearanceSection } from '@/components/appearance-section';
 import { CvPreview } from '@/components/cv-preview';
 import { EducationSection } from '@/components/education-section';
 import { ExperienceSection } from '@/components/experience-section';
+import { ExportActions } from '@/components/export-actions';
 import { GeneralSection } from '@/components/general-section';
+import { ImportAction } from '@/components/import-action';
 import { IndicatorsSection } from '@/components/indicators-section';
 import { PreviousExperienceSection } from '@/components/previous-experience-section';
 import { NotificationSnackbar } from '@/shared/molecules/notification-snackbar';
+import { useCvStore } from '@/store';
 
 import {
 	Description,
@@ -20,26 +23,30 @@ import {
 import { APP_DESCRIPTION, APP_TITLE } from './helpers';
 
 export function App() {
+	const revision = useCvStore((s) => s.revision);
 	return (
 		<Page>
 			<Header>
 				<Title>{APP_TITLE}</Title>
 				<Description>{APP_DESCRIPTION}</Description>
+				<ImportAction />
 			</Header>
 			<Main>
 				<FormColumn>
-					<GeneralSection />
-					<IndicatorsSection />
-					<ExperienceSection />
-					<PreviousExperienceSection />
-					<EducationSection />
+					<GeneralSection key={`general-${revision}`} />
+					<IndicatorsSection key={`indicators-${revision}`} />
+					<ExperienceSection key={`experience-${revision}`} />
+					<PreviousExperienceSection key={`previous-experience-${revision}`} />
+					<EducationSection key={`education-${revision}`} />
 					<AppearanceSection />
 				</FormColumn>
 				<PreviewPane aria-labelledby="preview-title">
 					<CvPreview />
 				</PreviewPane>
 			</Main>
-			<Footer>Download and import options will appear here</Footer>
+			<Footer>
+				<ExportActions />
+			</Footer>
 			<NotificationSnackbar />
 		</Page>
 	);

@@ -2,15 +2,17 @@ import { act, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createEmptyCv, DEFAULT_APPEARANCE, useCvStore } from '@/store';
+import { renderPdfBlob } from '@/utils/render-pdf-blob';
 
 import { CvPreview } from '.';
-import { drawFirstPage, renderPdfBlob } from './helpers';
+import { drawFirstPage } from './helpers';
 
 vi.mock('./helpers', async (orig) => ({
 	...(await orig<typeof import('./helpers')>()),
-	renderPdfBlob: vi.fn(),
 	drawFirstPage: vi.fn(),
 }));
+
+vi.mock('@/utils/render-pdf-blob', () => ({ renderPdfBlob: vi.fn() }));
 
 const renderMock = vi.mocked(renderPdfBlob);
 const drawMock = vi.mocked(drawFirstPage);

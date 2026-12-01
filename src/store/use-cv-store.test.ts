@@ -1,5 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { SAMPLE_CV } from '@/test/fixtures/sample-cv';
+
 import { createEmptyCv, DEFAULT_APPEARANCE } from './defaults';
 import { useCvStore } from './use-cv-store';
 
@@ -73,5 +75,22 @@ describe('useCvStore', () => {
 		await useCvStore.persist.rehydrate();
 		expect(useCvStore.getState().cv).toEqual(createEmptyCv());
 		expect(useCvStore.getState().appearance).toEqual(DEFAULT_APPEARANCE);
+	});
+
+	it('replaceAll replaces cv and appearance and bumps revision', () => {
+		const appearance = { ...DEFAULT_APPEARANCE, template: 'classic' as const };
+		expect(useCvStore.getState().revision).toBe(0);
+		useCvStore.getState().replaceAll({ cv: SAMPLE_CV, appearance });
+		expect(useCvStore.getState().cv).toEqual(SAMPLE_CV);
+		expect(useCvStore.getState().appearance).toEqual(appearance);
+		expect(useCvStore.getState().revision).toBe(1);
+		useCvStore.getState().replaceAll({ cv: createEmptyCv(), appearance });
+		expect(useCvStore.getState().revision).toBe(2);
+	});
+
+	it('does not persist revision', () => {
+		useCvStore.getState().replaceAll({ cv: SAMPLE_CV, appearance: DEFAULT_APPEARANCE });
+		const saved = JSON.parse(localStorage.getItem('cv-builder')!);
+		expect(saved.state).not.toHaveProperty('revision');
 	});
 });

@@ -126,4 +126,18 @@ describe('IndicatorsSection', () => {
 		expect(screen.getByRole('group', { name: 'Group 1' })).toBeInTheDocument();
 		expect(screen.getByRole('textbox', { name: 'Group name' })).toHaveValue('Web');
 	});
+
+	it('keeps list items only inside lists in grouped mode', () => {
+		seed({
+			technicalMode: 'grouped',
+			technicalGroups: [
+				{ id: 'g', name: 'Web', skills: [{ id: 's', label: 'TS', highlighted: false }] },
+			],
+		});
+		const { container } = renderWithProviders(<IndicatorsSection />);
+		const orphans = [...container.querySelectorAll('li')].filter(
+			(li) => !li.parentElement?.matches('ul, ol'),
+		);
+		expect(orphans).toEqual([]);
+	});
 });

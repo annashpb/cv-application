@@ -23,9 +23,15 @@ interface CvActions {
 	setEducation: (v: Education[]) => void;
 	setAppearance: (patch: Partial<Appearance>) => void;
 	resetAll: () => void;
+	replaceAll: (state: PersistedState) => void;
 }
 
-export type CvStore = PersistedState & CvActions;
+interface CvRuntime {
+	/** Bumped by replaceAll so section forms re-initialise. Not persisted. */
+	revision: number;
+}
+
+export type CvStore = PersistedState & CvRuntime & CvActions;
 
 function isPlainObject(v: unknown): v is Record<string, unknown> {
 	return typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -48,6 +54,7 @@ export const useCvStore = create<CvStore>()(
 		(set) => ({
 			cv: createEmptyCv(),
 			appearance: DEFAULT_APPEARANCE,
+			revision: 0,
 			setGeneral: (general) => set((s) => ({ cv: { ...s.cv, general } })),
 			setIndicators: (indicators) => set((s) => ({ cv: { ...s.cv, indicators } })),
 			setExperience: (experience) => set((s) => ({ cv: { ...s.cv, experience } })),
@@ -56,6 +63,8 @@ export const useCvStore = create<CvStore>()(
 			setEducation: (education) => set((s) => ({ cv: { ...s.cv, education } })),
 			setAppearance: (patch) => set((s) => ({ appearance: { ...s.appearance, ...patch } })),
 			resetAll: () => set({ cv: createEmptyCv(), appearance: DEFAULT_APPEARANCE }),
+			replaceAll: ({ cv, appearance }) =>
+				set((s) => ({ cv, appearance, revision: s.revision + 1 })),
 		}),
 		{
 			name: STORAGE_KEY,

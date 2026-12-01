@@ -29,7 +29,7 @@ export function GroupFieldset({
 	return (
 		<Fieldset>
 			<Legend>Group {number}</Legend>
-			<ItemRow>
+			<ItemRow as="div">
 				<FormTextField
 					name={`technicalGroups.${index}.name`}
 					control={control}

@@ -67,9 +67,14 @@ export const FormColumn = styled('div')(({ theme }) => ({
 export const Footer = styled('footer')(({ theme }) => ({
 	...theme.typography.body2,
 	color: theme.palette.text.secondary,
+	display: 'flex',
+	flexWrap: 'wrap',
+	alignItems: 'center',
+	gap: theme.spacing(1),
 	padding: theme.spacing(2),
 	borderTop: `1px solid ${theme.palette.divider}`,
 	[theme.breakpoints.up('lg')]: {
 		padding: theme.spacing(2, 4),
+		justifyContent: 'flex-end',
 	},
 }));

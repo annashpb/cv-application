@@ -8,8 +8,12 @@ import {
 	Slider,
 	Typography,
 } from '@mui/material';
+import { useTheme } from '@mui/material/styles';
+import useMediaQuery from '@mui/material/useMediaQuery';
 import { useState } from 'react';
 import Cropper, { type Area } from 'react-easy-crop';
+
+import { useInertBackground } from '@/hooks/use-inert-background';
 
 import { getCroppedImage } from './helpers';
 
@@ -21,6 +25,9 @@ type CropDialogProps = {
 };
 
 export function CropDialog({ open, imageSrc, onCancel, onConfirm }: Readonly<CropDialogProps>) {
+	useInertBackground(open);
+	const theme = useTheme();
+	const fullScreen = useMediaQuery(theme.breakpoints.down('sm'));
 	const [crop, setCrop] = useState({ x: 0, y: 0 });
 	const [zoom, setZoom] = useState(1);
 	const [area, setArea] = useState<Area | null>(null);
@@ -42,6 +49,7 @@ export function CropDialog({ open, imageSrc, onCancel, onConfirm }: Readonly<Cro
 		<Dialog
 			open={open}
 			onClose={onCancel}
+			fullScreen={fullScreen}
 			fullWidth
 			maxWidth="xs"
 			aria-labelledby="crop-dialog-title"

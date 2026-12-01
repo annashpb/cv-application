@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 
 import { useDebouncedValue } from '@/hooks/use-debounced-value';
 import type { Appearance, CvData } from '@/types';
+import { renderPdfBlob } from '@/utils/render-pdf-blob';
 
-import { hasPreviewContent, PREVIEW_DEBOUNCE_MS, renderPdfBlob } from './helpers';
+import { hasPreviewContent, PREVIEW_DEBOUNCE_MS } from './helpers';
 
 export type PreviewStatus = 'empty' | 'loading' | 'ready' | 'error';
 

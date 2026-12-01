@@ -8,9 +8,9 @@ import { QuoteBlock } from '@/shared/pdf/quote-block';
 import { PdfRichText } from '@/shared/pdf/rich-text';
 import { SectionTitle } from '@/shared/pdf/section-title';
 import { PDF_FONTS } from '@/theme/fonts';
-import { PDF_COLORS } from '@/theme/pdf-colors';
 import type { CvView, CvViewCompany, CvViewSkillGroup } from '@/types';
 
+import { getSectionTitleStyle } from './helpers';
 import type { SingleColumnVariant } from './single-column.styles';
 import { createStyles } from './single-column.styles';
 
@@ -101,19 +101,11 @@ export function SingleColumn({
 	const { palette, appearance, header } = view;
 	const font = PDF_FONTS[variant];
 	const styles = createStyles(palette, variant, font.family, font.emphasisWeight);
-	const isClassic = variant === 'classic';
+	const titleStyle = getSectionTitleStyle(variant, palette);
 
 	const section = (title: string, children: ReactNode) => (
 		<View style={styles.section}>
-			<SectionTitle
-				color={isClassic ? PDF_COLORS.text : palette.main}
-				fontFamily={font.family}
-				fontSize={isClassic ? 11 : 13}
-				emphasisWeight={font.emphasisWeight}
-				rule={isClassic}
-				uppercase={isClassic}
-				letterSpacing={isClassic ? 1 : undefined}
-			>
+			<SectionTitle {...titleStyle} fontFamily={font.family} emphasisWeight={font.emphasisWeight}>
 				{title}
 			</SectionTitle>
 			{children}

@@ -3,11 +3,7 @@ import { Font } from '@react-pdf/renderer';
 import type { TemplateId } from '@/types';
 import { splitLongWord } from '@/utils/split-long-word';
 
-export const PDF_FONTS: Record<TemplateId, { family: string; emphasisWeight: 500 | 600 }> = {
-	classic: { family: 'Source Serif 4', emphasisWeight: 600 },
-	material: { family: 'Roboto', emphasisWeight: 500 },
-	fancy: { family: 'Inter', emphasisWeight: 600 },
-};
+import { PDF_FONTS } from './font-families';
 
 interface FontFace {
 	file: string;
@@ -60,3 +56,5 @@ export function registerPdfFonts(baseUrl = DEFAULT_FONT_BASE_URL): void {
 		return parts.length > 1 ? parts.map((string) => ({ string, hyphen: null })) : parts;
 	});
 }
+
+export { PDF_FONTS };

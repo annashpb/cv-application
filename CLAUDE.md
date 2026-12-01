@@ -2,7 +2,7 @@
 
 Single-page app: fill in CV data, pick a template and palette, see a live preview of the real PDF, download PDF/DOCX/JSON. Browser-only (localStorage), no back end.
 
-**Status:** Stage 3c done (PDF templates, live preview); next: Stage 3d.
+**Status:** Stage 3d done (export, import, responsive and a11y pass); v1 complete.
 Spec: `docs/superpowers/specs/2026-11-30-cv-builder-design.md` · Plans: `docs/superpowers/plans/` (`docs/` is gitignored: local-only, never commit it)
 
 ## Commands
@@ -34,9 +34,10 @@ src/
   shared/atoms/       e.g. form-text-field/, section-heading/
   shared/molecules/   e.g. form-section/, rich-text-field/, month-year-field/
   shared/pdf/         react-pdf atoms/molecules reused across templates
+  shared/docx/        DOCX builder (build-cv-docx, cv-docx-blocks), units (px → twips/half-points), rich-text-to-docx
   hooks/    one hook per file (use-debounced-value.ts)
   utils/    one util per file (format-year-month.ts), test beside it
-  store/    use-cv-store.ts, defaults.ts, migrations.ts, storage.ts
+  store/    use-cv-store.ts, defaults.ts, migrations.ts, storage.ts, backup-schema.ts
   theme/    theme.ts, palettes.ts (fonts.ts to come)
   types/index.ts   ALL shared types live here
 public/fonts/      self-hosted TTFs for react-pdf (Source Serif 4, Roboto, Inter; added in Stage 3)
@@ -68,7 +69,15 @@ public/fonts/      self-hosted TTFs for react-pdf (Source Serif 4, Roboto, Inter
   - Long words (URLs) break via `splitLongWord` in the hyphenation callback; keep-together blocks use `wrap={false}`.
   - The preview builds the PDF in `usePdfPreview` (500ms debounce, newest build wins) and draws page 1 with pdfjs.
 - **Colours:** only from theme or palette tokens. No raw hex outside `src/theme/`.
-- **JSON import:** dialog with file picker → validate (`app` marker, `version` → `migrate`, yup shape) → summary → confirm "Replace your current CV?" → `replaceAll(state)`; section forms are keyed by the store `revision` so they re-initialise.
+- **Downloads:** read the store at click time. `renderPdfBlob` / `renderDocxBlob` live in `utils/` and load the heavy libraries inside themselves. DOCX sizes go through `shared/docx/units.ts`.
+- **JSON backup:** `createBackup` / `parseBackup` with `persistedStateSchema`; update both, plus a migration, with any persisted shape change.
+- **JSON import:** the header's "Import JSON" (with a hint, so people with a backup skip the form) opens a dialog (full screen below `sm`).
+  - Pick step: drop zone or file picker, `.json` up to 1 MB.
+  - `checkBackupFile`, then `parseBackup` (`app` marker, `version` → `migrate`, `persistedStateSchema`), then a summary of name, job title and counts.
+  - If the current CV isn't empty, confirm "Replace your current CV?", then `replaceAll(state)`.
+  - `replaceAll` bumps `revision` (not persisted); section forms are keyed `<section>-${revision}`, so they re-initialise.
+- **Dialogs:** call `useInertBackground(open)` so the page behind is `inert` (MUI only sets `aria-hidden`). Not for menus and popovers (MUI's MenuList traps focus and closes on Tab). A dialog nested inside another dialog may rely on the outer dialog's call (as `ConfirmReplaceDialog` does).
+- **Axe:** `expectNoAxeViolations` in `src/test/axe.ts` (colour contrast is off: jsdom can't lay out a page). Every violation is a defect to fix in its component.
 - Dates are `YearMonth` strings (`"2025-12"`), rendered like `Apr 2020 – present`.
 
 ## Accessibility and semantics checklist
