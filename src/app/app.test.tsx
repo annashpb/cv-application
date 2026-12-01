@@ -16,9 +16,16 @@ describe('App', () => {
 		expect(screen.getByRole('contentinfo')).toBeInTheDocument();
 	});
 
-	it('renders the five form sections in order', () => {
+	it('renders the six form sections in order', () => {
 		renderWithProviders(<App />);
-		const titles = ['General', 'Indicators', 'Experience', 'Previous experience', 'Education'];
+		const titles = [
+			'General',
+			'Indicators',
+			'Experience',
+			'Previous experience',
+			'Education',
+			'Appearance',
+		];
 		for (const name of titles) {
 			expect(screen.getByRole('region', { name })).toBeInTheDocument();
 		}

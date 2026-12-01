@@ -1,3 +1,4 @@
+import { AppearanceSection } from '@/components/appearance-section';
 import { EducationSection } from '@/components/education-section';
 import { ExperienceSection } from '@/components/experience-section';
 import { GeneralSection } from '@/components/general-section';
@@ -31,6 +32,7 @@ export function App() {
 					<ExperienceSection />
 					<PreviousExperienceSection />
 					<EducationSection />
+					<AppearanceSection />
 				</FormColumn>
 				<PreviewPane aria-label="Preview">Preview will appear here</PreviewPane>
 			</Main>
