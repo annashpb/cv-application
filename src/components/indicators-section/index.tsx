@@ -6,7 +6,7 @@ import Radio from '@mui/material/Radio';
 import RadioGroup from '@mui/material/RadioGroup';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 
-import { FormSection } from '@/shared/molecules/form-section';
+import { FormSection } from '@/components/shared/molecules/form-section';
 import { useCvStore, useNotificationStore } from '@/store';
 
 import {

@@ -5,7 +5,7 @@ import { resolveAppearance } from '@/utils/resolve-appearance';
 export async function renderDocxBlob(cv: CvData, appearance: Appearance): Promise<Blob> {
 	const [{ Packer }, { buildCvDocx }, { buildCvView }] = await Promise.all([
 		import('docx'),
-		import('@/shared/docx/build-cv-docx'),
+		import('@/components/shared/docx/build-cv-docx'),
 		import('@/utils/build-cv-view'),
 	]);
 	return Packer.toBlob(buildCvDocx(buildCvView(cv, resolveAppearance(appearance))));

@@ -2,8 +2,8 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import IconButton from '@mui/material/IconButton';
 import type { Control } from 'react-hook-form';
 
-import { FormTextField } from '@/shared/atoms/form-text-field';
-import { MonthYearField } from '@/shared/molecules/month-year-field';
+import { FormTextField } from '@/components/shared/atoms/form-text-field';
+import { MonthYearField } from '@/components/shared/molecules/month-year-field';
 
 import type { PreviousExperienceFormValues } from '../helpers';
 import { DatesRow, Fieldset, HeaderRow, Legend } from './previous-job-fieldset.styles';

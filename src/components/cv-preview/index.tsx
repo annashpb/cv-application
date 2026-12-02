@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-import { SectionHeading } from '@/shared/atoms/section-heading';
+import { SectionHeading } from '@/components/shared/atoms/section-heading';
 import { useCvStore } from '@/store';
 
 import { CanvasFrame, EmptyHint, PageCounter, PreviewLink, StatusText } from './cv-preview.styles';

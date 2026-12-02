@@ -7,7 +7,7 @@ import { GeneralSection } from '@/components/general-section';
 import { ImportAction } from '@/components/import-action';
 import { IndicatorsSection } from '@/components/indicators-section';
 import { PreviousExperienceSection } from '@/components/previous-experience-section';
-import { NotificationSnackbar } from '@/shared/molecules/notification-snackbar';
+import { NotificationSnackbar } from '@/components/shared/molecules/notification-snackbar';
 import { useCvStore } from '@/store';
 
 import {

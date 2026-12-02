@@ -5,7 +5,7 @@ import Typography from '@mui/material/Typography';
 import { useEffect } from 'react';
 import { useFieldArray, useForm, useWatch } from 'react-hook-form';
 
-import { FormSection } from '@/shared/molecules/form-section';
+import { FormSection } from '@/components/shared/molecules/form-section';
 import { useCvStore, useNotificationStore } from '@/store';
 
 import { EducationFieldset } from './education-fieldset';

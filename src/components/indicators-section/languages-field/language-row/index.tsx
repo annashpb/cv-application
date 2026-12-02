@@ -5,8 +5,8 @@ import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
 import { type Control, Controller } from 'react-hook-form';
 
-import { FormTextField } from '@/shared/atoms/form-text-field';
-import { MoveButtons } from '@/shared/atoms/move-buttons';
+import { FormTextField } from '@/components/shared/atoms/form-text-field';
+import { MoveButtons } from '@/components/shared/atoms/move-buttons';
 
 import { type IndicatorsFormValues, LANGUAGE_LEVELS, LANGUAGES } from '../../helpers';
 import { ItemRow, LanguageFields } from '../../indicators-section.styles';

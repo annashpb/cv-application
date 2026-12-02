@@ -1,9 +1,9 @@
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useForm } from 'react-hook-form';
 
-import { FormTextField } from '@/shared/atoms/form-text-field';
-import { FormSection } from '@/shared/molecules/form-section';
-import { RichTextField } from '@/shared/molecules/rich-text-field';
+import { FormTextField } from '@/components/shared/atoms/form-text-field';
+import { FormSection } from '@/components/shared/molecules/form-section';
+import { RichTextField } from '@/components/shared/molecules/rich-text-field';
 import { useCvStore, useNotificationStore } from '@/store';
 
 import { FieldColumn, TopRow } from './general-section.styles';

@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 
-import { SectionHeading } from '@/shared/atoms/section-heading';
+import { SectionHeading } from '@/components/shared/atoms/section-heading';
 import { useCvStore } from '@/store';
 import { getPalette } from '@/theme/palettes';
 import { resolveAppearance } from '@/utils/resolve-appearance';

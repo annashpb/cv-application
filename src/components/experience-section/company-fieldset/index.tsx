@@ -4,7 +4,7 @@ import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
 import { type Control, useFieldArray, useWatch } from 'react-hook-form';
 
-import { FormTextField } from '@/shared/atoms/form-text-field';
+import { FormTextField } from '@/components/shared/atoms/form-text-field';
 
 import { createEmptyPosition, type ExperienceFormValues } from '../helpers';
 import { Fieldset, HeaderRow, Legend, PositionList } from './company-fieldset.styles';

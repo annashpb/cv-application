@@ -31,10 +31,10 @@ src/
   components/<name>-section/   index.tsx, <name>-section.styles.ts, helpers.ts, schema.ts, <name>-section.test.tsx
     photo-field/  child used only by its parent, nested (e.g. crop-dialog/ inside)
   components/cv-document/      react-pdf root: classic-template/ material-template/ fancy-template/
-  shared/atoms/       e.g. form-text-field/, section-heading/
-  shared/molecules/   e.g. form-section/, rich-text-field/, month-year-field/
-  shared/pdf/         react-pdf atoms/molecules reused across templates
-  shared/docx/        DOCX builder (build-cv-docx, cv-docx-blocks), units (px → twips/half-points), rich-text-to-docx
+  components/shared/atoms/       e.g. form-text-field/, section-heading/
+  components/shared/molecules/   e.g. form-section/, rich-text-field/, month-year-field/
+  components/shared/pdf/         react-pdf atoms/molecules reused across templates
+  components/shared/docx/        DOCX builder (build-cv-docx, cv-docx-blocks), units (px → twips/half-points), rich-text-to-docx
   hooks/    one hook per file (use-debounced-value.ts)
   utils/    one util per file (format-year-month.ts), test beside it
   store/    use-cv-store.ts, defaults.ts, migrations.ts, storage.ts, backup-schema.ts
@@ -45,7 +45,7 @@ public/fonts/      self-hosted TTFs for react-pdf (Source Serif 4, Roboto, Inter
 
 - **Every file and directory name is kebab-case** (lint-enforced by `eslint-plugin-check-file`). A component lives in `<component-name>/index.tsx`; styles `<component-name>.styles.ts`; tests `<component-name>.test.tsx`. Identifiers inside stay conventional (`GeneralSection`, `useCvStore`).
 - Pure helpers and constants in `helpers.ts`; yup schema in its own `schema.ts` (not in helpers).
-- Child used by one parent → nested dir; reused → `shared/atoms` or `shared/molecules`.
+- Child used by one parent → nested dir; reused → `components/shared/atoms` or `components/shared/molecules`.
 - Tests next to code: `general-section.test.tsx`, `helpers.test.ts`.
 - Code style: tabs for indentation (Prettier `useTabs`), no nested ternaries (`no-nested-ternary`; use early returns or a lookup map).
 - Component props are typed `Readonly<…>` (`}: Readonly<FooProps>)`, Sonar S6759; lint-enforced via `no-restricted-syntax`).
@@ -56,7 +56,7 @@ public/fonts/      self-hosted TTFs for react-pdf (Source Serif 4, Roboto, Inter
 - **Section form recipe:** `defaultValues` from the store on mount → RHF + yup resolver → Save validates → `setSection(...)` → success snackbar → `reset(savedValues)` to clear dirty state. Dirty sections show an "Unsaved changes" chip; `beforeunload` warns if any is dirty.
 - Form-only types and store ↔ form converters (`to…FormValues` / `from…FormValues`) live in the section's `helpers.ts`.
 - Cross-item yup rules read the root form values via `this.from` (e.g. `this.from?.at(-1)?.value`).
-- Ordered lists (skills, strengths, languages, duties) use `MoveButtons` from `shared/atoms`; dated items (positions, previous jobs, education) have none — they're sorted newest-first in the output.
+- Ordered lists (skills, strengths, languages, duties) use `MoveButtons` from `components/shared/atoms`; dated items (positions, previous jobs, education) have none — they're sorted newest-first in the output.
 - RHF field refs go on the input (`inputRef={ref}`, never `{...field}` onto a MUI `TextField` root), so focus-on-error and focus-on-append work.
 - Appearance pickers are controlled and store-free; only `AppearanceSection` calls `setAppearance` (applies instantly, no Save). Read stored appearance through `resolveAppearance` (unknown template/palette/photo values fall back to defaults) before any lookup.
 - `src/test/setup.ts` runs a global `afterEach(cleanup)` (needed with `globals: false`) — don't add per-file cleanup.
@@ -69,7 +69,7 @@ public/fonts/      self-hosted TTFs for react-pdf (Source Serif 4, Roboto, Inter
   - Long words (URLs) break via `splitLongWord` in the hyphenation callback; keep-together blocks use `wrap={false}`.
   - The preview builds the PDF in `usePdfPreview` (500ms debounce, newest build wins) and draws page 1 with pdfjs.
 - **Colours:** only from theme or palette tokens. No raw hex outside `src/theme/`.
-- **Downloads:** read the store at click time. `renderPdfBlob` / `renderDocxBlob` live in `utils/` and load the heavy libraries inside themselves. DOCX sizes go through `shared/docx/units.ts`.
+- **Downloads:** read the store at click time. `renderPdfBlob` / `renderDocxBlob` live in `utils/` and load the heavy libraries inside themselves. DOCX sizes go through `components/shared/docx/units.ts`.
 - **JSON backup:** `createBackup` / `parseBackup` with `persistedStateSchema`; update both, plus a migration, with any persisted shape change.
 - **JSON import:** the header's "Import JSON" (with a hint, so people with a backup skip the form) opens a dialog (full screen below `sm`).
   - Pick step: drop zone or file picker, `.json` up to 1 MB.

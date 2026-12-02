@@ -2,8 +2,8 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import IconButton from '@mui/material/IconButton';
 import type { Control } from 'react-hook-form';
 
-import { FormTextField } from '@/shared/atoms/form-text-field';
-import { MoveButtons } from '@/shared/atoms/move-buttons';
+import { FormTextField } from '@/components/shared/atoms/form-text-field';
+import { MoveButtons } from '@/components/shared/atoms/move-buttons';
 
 import type { IndicatorsFormValues } from '../../helpers';
 import { Fieldset, ItemRow, Legend } from '../../indicators-section.styles';

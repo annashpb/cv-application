@@ -2,8 +2,8 @@ import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
 import type { FormEventHandler, ReactNode } from 'react';
 
+import { SectionHeading } from '@/components/shared/atoms/section-heading';
 import { useUnsavedChangesWarning } from '@/hooks/use-unsaved-changes-warning';
-import { SectionHeading } from '@/shared/atoms/section-heading';
 
 import { Actions, Fields } from './form-section.styles';
 

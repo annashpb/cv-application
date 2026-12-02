@@ -1,8 +1,8 @@
 import { Text, View } from '@react-pdf/renderer';
 import type { ReactNode } from 'react';
 
-import { PdfPhoto } from '@/shared/pdf/photo';
-import { SectionTitle } from '@/shared/pdf/section-title';
+import { PdfPhoto } from '@/components/shared/pdf/photo';
+import { SectionTitle } from '@/components/shared/pdf/section-title';
 import { PDF_FONTS } from '@/theme/fonts';
 import type { CvView } from '@/types';
 

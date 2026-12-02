@@ -9,8 +9,8 @@ import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import { type Control, Controller, get, useFieldArray, useFormState } from 'react-hook-form';
 
-import { FormTextField } from '@/shared/atoms/form-text-field';
-import { MoveButtons } from '@/shared/atoms/move-buttons';
+import { FormTextField } from '@/components/shared/atoms/form-text-field';
+import { MoveButtons } from '@/components/shared/atoms/move-buttons';
 
 import { createEmptySkill, type IndicatorsFormValues } from '../helpers';
 import { EmptyState, ItemList, ItemRow } from '../indicators-section.styles';

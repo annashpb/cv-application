@@ -2,11 +2,11 @@ import { Page, Text, View } from '@react-pdf/renderer';
 import type { ReactNode } from 'react';
 import { Fragment } from 'react';
 
-import { ContactLine } from '@/shared/pdf/contact-line';
-import { PdfPhoto } from '@/shared/pdf/photo';
-import { QuoteBlock } from '@/shared/pdf/quote-block';
-import { PdfRichText } from '@/shared/pdf/rich-text';
-import { SectionTitle } from '@/shared/pdf/section-title';
+import { ContactLine } from '@/components/shared/pdf/contact-line';
+import { PdfPhoto } from '@/components/shared/pdf/photo';
+import { QuoteBlock } from '@/components/shared/pdf/quote-block';
+import { PdfRichText } from '@/components/shared/pdf/rich-text';
+import { SectionTitle } from '@/components/shared/pdf/section-title';
 import { PDF_FONTS } from '@/theme/fonts';
 import type { CvView, CvViewCompany, CvViewSkillGroup } from '@/types';
 
